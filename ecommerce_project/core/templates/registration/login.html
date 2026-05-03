@@ -1,0 +1,47 @@
+{% extends "core/base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center">
+
+    <div class="mt-5 p-3 shadow-lg rounded-4"
+         style="max-width: 420px; width:100%; background-color: #f5ecd7;">
+
+        <h2 class="mb-3 text-center fs-5 fw-semibold">Login</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- USERNAME -->
+            <div class="row mb-2 align-items-center">
+                <div class="col-4">
+                    <label class="form-label fw-bold">Username</label>
+                </div>
+                <div class="col-8">
+                    {{ form.username }}
+                </div>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="row mb-2 align-items-center">
+                <div class="col-4">
+                    <label class="form-label fw-bold">Password</label>
+                </div>
+                <div class="col-8">
+                    {{ form.password }}
+                </div>
+            </div>
+
+            <!-- BUTTON -->
+            <button type="submit" class="btn btn-dark w-100 mt-3">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

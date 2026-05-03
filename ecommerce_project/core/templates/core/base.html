@@ -1,0 +1,73 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <title>{% block title %}{% endblock %}</title>
+</head>
+<body>
+
+    {% include "core/includes/navbar.html" %}
+
+    <svg id="seagull" viewBox="0 0 100 50">
+        <path id="wing"
+            d="M10 25 Q 25 5, 50 25 Q 75 5, 90 25" 
+            stroke="white" 
+            stroke-width="2" 
+            fill="transparent"/>
+    </svg>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+const bird = document.getElementById("seagull");
+const wing = document.getElementById("wing");
+
+if (bird && wing) {
+
+    let x = -100;
+    let zoneHeight = window.innerHeight / 5;
+    // 2-3-4 zone arası başlangıç
+    let baseY = (Math.random() * 3 + 1) * zoneHeight;
+    let t = 0;
+
+    function animate() {
+        x += 0.8;
+        t += 0.1;
+
+        let y = baseY + Math.sin(x * 0.02) * 10;
+        let wingOffset = Math.sin(t) * 8;
+
+        wing.setAttribute(
+            "d",
+            `M10 25 Q 25 ${5 + wingOffset}, 50 25 Q 75 ${5 + wingOffset}, 90 25`
+        );
+
+        bird.style.left = x + "px";
+        bird.style.top = y + "px";
+
+        if (x > window.innerWidth + 100) {
+            x = -100;
+            baseY = (Math.random()*3+1) * window.innerHeight;
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+}
+</script>
+
+</body>
+</html>

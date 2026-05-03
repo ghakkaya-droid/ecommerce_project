@@ -1,0 +1,33 @@
+body {
+    min-height: 100vh;
+    margin: 0;
+
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                url("../images/bg2.jpg") no-repeat center center;
+    background-size: cover;
+}
+
+.custom-navbar {
+    background: rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgb(223, 231, 225);
+}
+
+.navbar {
+    position: relative;
+    z-index: 100;
+}
+
+#seagull {
+    position: fixed;   /* ekranın üstünde gezsin */
+    top: 20%;
+    left: -100px;
+
+    width: 40px;       /* küçült → uzak hissi */
+    height: auto;
+
+    opacity: 0.6;
+
+    z-index: 10;
+    pointer-events: none;
+}

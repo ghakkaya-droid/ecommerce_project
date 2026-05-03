@@ -1,5 +1,4 @@
 from django.db import models
-from django.contrib.auth.models import User
 from users.models import Company
 
 # Create your models here.
@@ -8,7 +7,7 @@ class Store (models.Model):
     company = models.ForeignKey(Company,on_delete=models.CASCADE)
     name = models.CharField(max_length=50)
     description = models.TextField()
-    logo = models.ImageField()
+    logo = models.ImageField(upload_to='store_logos/',null=True,blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -54,9 +53,9 @@ class Product (models.Model):
     description = models.TextField()
     price = models.DecimalField(max_digits=10,decimal_places=2)
     stock = models.DecimalField(max_digits=10,decimal_places=4)
-    image = models.ImageField()
-    gender = models.CharField(max_length=20,choices=gender_choice)
-    age_group = models.CharField(max_length=20,choices=age_choice)
+    image = models.ImageField(upload_to='product_pic/')
+    gender = models.CharField(max_length=20,choices=gender_choice,null=True,blank=True)
+    age_group = models.CharField(max_length=20,choices=age_choice,null=True,blank=True)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
