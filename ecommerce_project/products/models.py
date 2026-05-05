@@ -10,6 +10,14 @@ class Store (models.Model):
     logo = models.ImageField(upload_to='store_logos/',null=True,blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['company','name'],
+                name = 'unique_store_per_company'
+            )
+        ]
+
     def __str__(self):
         return self.name
 

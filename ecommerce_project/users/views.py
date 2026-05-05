@@ -1,5 +1,12 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
+from django.http import HttpRequest
+from .forms import CompanyRequestForm
+from .models import CompanyMembership
+from .models import CompanyRequest
+from products.models import Store
+from products.forms import StoreForm
 
 # Create your views here.
 
@@ -17,18 +24,107 @@ def signup(request):
 # redirect function for after signin
 def redirect_user(request):
     user = request.user
+
+    # 🔹 login değilse home göster
+    if not user.is_authenticated:
+        return render(request, "core/base.html")
+
+    # 🔹 profile yoksa home göster
     try:
         profile = user.userprofile
     except:
-        return redirect("/")
-    if profile.user_type == 'vendor':
-        return redirect("vendor_dashboard/")
-    elif profile.user_type == 'client':
-        return redirect("productlist/")
-    return redirect("/")
+        return render(request, "core/base.html")
 
-def vendor_dashboard(request):
-    return render(request, "users/vendor_dashboard.html")
+    # 🔹 role bazlı yönlendirme
+    if profile.user_type == 'vendor':
+        return redirect('vendor_dashboard')
+    elif profile.user_type == 'client':
+        return redirect('client_dashboard')
+    elif profile.user_type == 'staff':
+        return redirect('admin:index')
+
+    # 🔹 fallback
+    return render(request, "core/base.html")
+
+def vendor_dashboard(request: HttpRequest):
+    user: User = request.user
+
+    if not user.is_authenticated:
+        return redirect("login")
+
+    company_form = CompanyRequestForm()
+    store_form = StoreForm(user=user)
+
+    membership = CompanyMembership.objects.filter(user=user).first()
+    memberships = CompanyMembership.objects.filter(user=user)
+    stores = Store.objects.filter(company__memberships__user=user)
+
+    pending_requests = CompanyRequest.objects.filter(
+        user=user,
+        status='pending'
+    ).count()
+
+    has_pending = pending_requests > 0
+
+    # 🟢 COMPANY VAR
+    if membership:
+        return render(request, "users/vendor_dashboard.html", {
+            "page_title": "Vendor Dashboard",
+            "has_company": True,
+            "company": membership.company,
+            "pending_requests": pending_requests,
+            "pending": has_pending,
+            "company_form": company_form,
+            "store_form": store_form,
+            "memberships": memberships,
+            "stores": stores,
+            "open_store_modal": False,
+        })
+
+    # 🟡 SADECE PENDING VAR
+    if has_pending:
+        return render(request, "users/vendor_dashboard.html", {
+            "page_title": "Vendor Dashboard",
+            "has_company": False,
+            "pending": True,
+            "pending_requests": pending_requests,
+            "company_form": company_form,
+            "store_form": store_form,
+            "memberships": memberships,
+            "stores": stores,
+            "open_store_modal": False,
+        })
+
+    # ⚪ HİÇBİR ŞEY YOK
+    return render(request, "users/vendor_dashboard.html", {
+        "page_title": "Vendor Dashboard",
+        "has_company": False,
+        "pending": False,
+        "company_form": company_form,
+        "store_form": store_form,
+        "memberships": memberships,
+        "stores": stores,
+        "open_store_modal": False,
+    })
 
 def client_dashboard(request):
-    return render(request, "users/client_dashboard.html")
+    return render(request, "users/client_dashboard.html",{
+        "page_title": f"Client Dashboard"
+    })
+
+def company_request_create(request):
+    if request.method == 'POST':
+        form = CompanyRequestForm(request.POST)
+        if form.is_valid():
+            obj = form.save(commit=False)
+            obj.user = request.user
+            obj.save()
+            return redirect('vendor_dashboard')
+    else:
+        form = CompanyRequestForm()
+    
+    # fallback sayfa
+    return render(request, 'users/company_request.html', {
+        'form': form,
+        'page_title': 'Company Request'
+    })

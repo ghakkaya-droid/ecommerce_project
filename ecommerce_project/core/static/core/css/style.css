@@ -16,6 +16,7 @@ body {
 .navbar {
     position: relative;
     z-index: 100;
+    margin: 50px;
 }
 
 #seagull {

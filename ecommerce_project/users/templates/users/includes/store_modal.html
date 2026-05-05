@@ -1,0 +1,122 @@
+<div class="modal fade" id="storeModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header justify-content-center position-relative">
+        <h5 class="modal-title text-center w-100">
+            Create / Edit Store
+        </h5>
+        <button type="button" class="btn-close position-absolute end-0 me-3" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <form method="post" action="{% url 'create_store' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- COMPANY -->
+            <div class="row mb-3">
+                <div class="col-4">Company</div>
+                <div class="col-8">
+                    <select name="company_id" class="form-control" required>
+                        {% if memberships %}
+                            {% for m in memberships %}
+                            <option value="{{ m.company.id }}">
+                                {{ m.company.name }}
+                            </option>
+                            {% endfor %}
+                        {% else %}
+                        <option disabled selected>No company available</option>
+                        {% endif %}
+                    </select>
+                </div>
+            </div>
+            <!-- STORE SELECT -->
+             <div class="row mb-3">
+                <div class="col-4">Store</div>
+                <div class="col-8">
+                    <select name="store_id" id="store_select" class="form-control">
+                        <option value="">-- New Store --</option>
+                        {% for store in stores %}
+                            <option value="{{ store.id }}">
+                                {{ store.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+             </div>
+            <!-- NAME -->
+            <div class="row mb-3">
+                <div class="col-4">Store Name</div>
+                <div class="col-8">
+                    <input type="text" 
+                           name="name"
+                           id="store_name"
+                           class="form-control" 
+                           required>
+                    {% if store_form.name.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ store_form.name.errors.0 }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-4">Description</div>
+                <div class="col-8">
+                    <textarea name="description" id="store_desc" class="form-control"></textarea>
+                </div>
+            </div>
+            <!-- LOGO -->
+            <div class="row mb-3">
+                <div class="col-4">Logo</div>
+                <div class="col-8">
+                    <input type="file" name="logo" class="form-control">
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <button type="submit" class="btn btn-success">
+                    Save Store
+                </button>
+            </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- JS -->
+<script>
+const stores = {
+    {% for store in stores %}
+        "{{ store.id }}": {
+            name: "{{ store.name|escapejs }}",
+            description: "{{ store.description|escapejs }}"
+        },
+    {% endfor %}
+};
+
+document.getElementById('storeModal').addEventListener('shown.bs.modal', function () {
+
+    const storeSelect = document.getElementById("store_select");
+
+    if (!storeSelect) return;
+
+    storeSelect.onchange = function() {
+        const id = this.value;
+
+        if (id && stores[id]) {
+            document.getElementById("store_name").value = stores[id].name;
+            document.getElementById("store_desc").value = stores[id].description;
+        } else {
+            document.getElementById("store_name").value = "";
+            document.getElementById("store_desc").value = "";
+        }
+    };
+
+});
+</script>

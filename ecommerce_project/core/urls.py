@@ -1,6 +1,8 @@
 from django.urls import path
 from . import views
+from users.views import redirect_user
+
 
 urlpatterns = [
-    path('',views.home,name='home'),
+    path('',redirect_user,name='home'),
 ]

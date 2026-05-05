@@ -1,0 +1,58 @@
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- NAME -->
+    <div class="row mb-3 align-items-center">
+        <div class="col-4 fw-semibold text-muted">Name</div>
+        <div class="col-8">{{ form.name }}</div>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="row mb-3 align-items-start">
+        <div class="col-4 fw-semibold text-muted">Description</div>
+        <div class="col-8">{{ form.description }}</div>
+    </div>
+
+    <!-- PRICE -->
+    <div class="row mb-3">
+        <div class="col-4 fw-semibold text-muted">Price</div>
+        <div class="col-8">{{ form.price }}</div>
+    </div>
+
+    <!-- STOCK -->
+    <div class="row mb-3">
+        <div class="col-4 fw-semibold text-muted">Stock</div>
+        <div class="col-8">{{ form.stock }}</div>
+    </div>
+
+    <!-- CATALOG -->
+    <div class="row mb-3">
+        <div class="col-4 fw-semibold text-muted">Category</div>
+        <div class="col-8">{{ form.catalog }}</div>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="row mb-3">
+        <div class="col-4 fw-semibold text-muted">Image</div>
+        <div class="col-8">{{ form.image }}</div>
+    </div>
+
+    <!-- GENDER -->
+    <div class="row mb-3">
+        <div class="col-4 fw-semibold text-muted">Gender</div>
+        <div class="col-8">{{ form.gender }}</div>
+    </div>
+
+    <!-- AGE -->
+    <div class="row mb-4">
+        <div class="col-4 fw-semibold text-muted">Age Group</div>
+        <div class="col-8">{{ form.age_group }}</div>
+    </div>
+
+    <div class="text-center">
+        <button type="submit" class="btn btn-primary px-4">
+            Save Product
+        </button>
+    </div>
+
+</form>

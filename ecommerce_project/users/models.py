@@ -3,6 +3,7 @@ from django.contrib.auth.models import User
 
 # Create your models here.
 # Additional user informations model.
+
 class UserProfile(models.Model):
     USER_TYPE_CHOICES = [
         ('staff','Staff'),
@@ -120,3 +121,24 @@ class VendorApplication(models.Model):
     def __str__(self):
         return f"{self.user.username} - {self.status}"
 
+class CompanyRequest(models.Model):
+    STATUS_CHOICES = [
+        ('pending', 'Pending'),
+        ('approved', 'Approved'),
+        ('rejected', 'Rejected'),
+    ]
+
+    user = models.ForeignKey(User,on_delete=models.CASCADE)
+    company_name = models.CharField(max_length=255,unique=True)
+    tax_number = models.CharField(max_length=50)
+    address = models.TextField(max_length=250)
+
+    status = models.CharField(
+        max_length=50,
+        choices=STATUS_CHOICES,
+        default='pending'
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.company_name} - {self.status}"

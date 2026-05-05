@@ -3,42 +3,53 @@
 
 {% block content %}
 
-<div class="d-flex justify-content-center">
+<div class="d-flex justify-content-center align-items-start pt-5" style="min-height: 70vh;">
 
-    <div class="mt-5 p-3 shadow-lg rounded-4"
-         style="max-width: 420px; width:100%; background-color: #f5ecd7;">
+    <div class="card shadow-lg border-0" style="max-width: 420px; width:100%; border-radius: 14px;">
 
-        <h2 class="mb-3 text-center fs-5 fw-semibold">Login</h2>
+        <!-- HEADER -->
+        <div class="card-header text-center" 
+                style="background: linear-gradient(135deg, #f7e0a1, #ab7b02); 
+                border-radius: 14px 14px 0 0;">
+            <h5 class="mb-0">Login</h5>
+        </div>
 
-        <form method="post">
-            {% csrf_token %}
+        <!-- BODY -->
+        <div class="card-body p-4">
 
-            <!-- USERNAME -->
-            <div class="row mb-2 align-items-center">
-                <div class="col-4">
-                    <label class="form-label fw-bold">Username</label>
+            <form method="post">
+                {% csrf_token %}
+
+                <!-- USERNAME -->
+                <div class="row mb-3 align-items-center">
+                    <div class="col-4 fw-semibold text-muted">
+                        Username
+                    </div>
+                    <div class="col-8">
+                        {{ form.username }}
+                    </div>
                 </div>
-                <div class="col-8">
-                    {{ form.username }}
-                </div>
-            </div>
 
-            <!-- PASSWORD -->
-            <div class="row mb-2 align-items-center">
-                <div class="col-4">
-                    <label class="form-label fw-bold">Password</label>
+                <!-- PASSWORD -->
+                <div class="row mb-3 align-items-center">
+                    <div class="col-4 fw-semibold text-muted">
+                        Password
+                    </div>
+                    <div class="col-8">
+                        {{ form.password }}
+                    </div>
                 </div>
-                <div class="col-8">
-                    {{ form.password }}
+
+                <!-- BUTTON -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary px-4 py-2">
+                        Login
+                    </button>
                 </div>
-            </div>
 
-            <!-- BUTTON -->
-            <button type="submit" class="btn btn-dark w-100 mt-3">
-                Login
-            </button>
+            </form>
 
-        </form>
+        </div>
 
     </div>
 

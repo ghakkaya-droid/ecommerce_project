@@ -1,0 +1,53 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="col-6 offset-2 bg-white p-4 shadow rounded">
+
+        <h3 class="mb-4">Company Request</h3>
+
+        <form method="post" action="{% url 'company_request' %}">
+            {% csrf_token %}
+
+            <!-- Company Name -->
+            <div class="row mb-3 align-items-center">
+                <div class="col-4 text-muted fw-semibold">
+                    Name
+                </div>
+                <div class="col-8">
+                    {{ form.company_name }}
+                </div>
+            </div>
+
+            <!-- Tax Number -->
+            <div class="row mb-3 align-items-center">
+                <div class="col-4 text-muted fw-semibold">
+                    Tax Number
+                </div>
+                <div class="col-8">
+                    {{ form.tax_number }}
+                </div>
+            </div>
+
+            <!-- Address -->
+            <div class="row mb-3 align-items-start">
+                <div class="col-4 text-muted fw-semibold">
+                    Address
+                </div>
+                <div class="col-8">
+                    {{ form.address }}
+                </div>
+            </div>
+
+            <!-- Button -->
+            <div class="text-end mt-4">
+                <button type="submit" class="btn btn-primary px-4">
+                    Submit
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}
