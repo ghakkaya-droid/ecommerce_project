@@ -83,3 +83,44 @@ textarea.form-control {
     background-color: #1b48aa;
     color: white;
 }
+
+/* 🔷 SIDEBAR PANEL */
+.sidebar-panel {
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(6px);
+    border-radius: 18px;
+}
+
+/* 🔷 DASHBOARD CARD */
+.dashboard-card {
+    border-radius: 16px;
+}
+
+/* 🔷 SIDEBAR MENU */
+.sidebar-panel .btn-outline-light {
+    border-color: rgba(255,255,255,0.25);
+}
+
+.sidebar-panel .btn-outline-light:hover {
+    background-color: rgba(255,255,255,0.15);
+    color: #ffd369;
+    border-color: #ffd369;
+}
+
+/* 🔷 MOBILE */
+@media (max-width: 768px) {
+
+    .sidebar-panel {
+        margin-bottom: 20px;
+    }
+
+}
+/* 🔷 SIDEBAR MENU BUTTONS */
+.btn-outline-light:hover {
+
+    background-color: rgba(255,255,255,0.15) !important;
+
+    border-color: #ffc107 !important;
+
+    color: white !important;
+}

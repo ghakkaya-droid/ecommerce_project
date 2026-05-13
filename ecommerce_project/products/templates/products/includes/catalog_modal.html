@@ -1,0 +1,149 @@
+<div class="modal fade" id="catalogModal" tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <!-- HEADER -->
+
+            <div class="modal-header justify-content-center position-relative">
+
+                <h5 class="modal-title text-center w-100">
+                    Create / Edit Catalog
+                </h5>
+
+                <button type="button"
+                        class="btn-close position-absolute end-0 me-3"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <!-- BODY -->
+
+            <div class="modal-body">
+
+                <form method="post" action="{% url 'create_vendor_catalog' %}">
+
+                    {% csrf_token %}
+
+                    <!-- GLOBAL CATEGORY -->
+
+                    <div class="row mb-3">
+
+                        <div class="col-4">
+                            Global Category
+                        </div>
+
+                        <div class="col-8">
+
+                            <select name="global_catalog"
+                                    id="global_catalog_select"
+                                    class="form-control">
+
+                                <option value="">
+                                    -- Select Global Category --
+                                </option>
+
+                                {% for i in global_catalogs %}
+                                    <option value="{{ i.id }}">
+                                        {{ i.name }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PARENT CATEGORY -->
+
+                    <div class="row mb-3">
+
+                        <div class="col-4">
+                            Parent Category
+                        </div>
+
+                        <div class="col-8">
+
+                            <select name="parent_id"
+                                    id="parent_catalog_select"
+                                    class="form-control">
+
+                                <option value="">
+                                    -- Root Category --
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CATEGORY SELECT -->
+
+                    <div class="row mb-3">
+
+                        <div class="col-4">
+                            Existing Category
+                        </div>
+
+                        <div class="col-8">
+
+                            <select name="catalog_id"
+                                    id="catalog_select"
+                                    class="form-control">
+
+                                <option value="">
+                                    -- New Category --
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CATEGORY NAME -->
+
+                    <div class="row mb-3">
+
+                        <div class="col-4">
+                            Category Name
+                        </div>
+
+                        <div class="col-8">
+
+                            <input type="text"
+                                   name="name"
+                                   id="catalog_name"
+                                   class="form-control"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTON -->
+
+                    <div class="text-center mt-3">
+
+                        <button type="submit"
+                                class="btn btn-success">
+
+                            Save Category
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

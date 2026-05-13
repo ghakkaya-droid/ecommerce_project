@@ -1,0 +1,150 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row">
+
+        <!-- 🔥 SOL PANEL -->
+        <div class="col-md-4">
+
+            <div class="card p-3 shadow-sm">
+
+                <h5 class="mb-3">Actions</h5>
+
+                <!-- Company -->
+                <button class="btn btn-outline-success w-100 mb-2"
+                        data-bs-toggle="modal"
+                        data-bs-target="#companyModal">
+                    + Request New Company
+                </button>
+
+                <!-- Store (sadece company varsa) -->
+                {% if has_company %}
+                    <button class="btn btn-outline-primary w-100"
+                            data-bs-toggle="modal"
+                            data-bs-target="#storeModal">
+                        + Open New Store
+                    </button>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <!-- 🔷 SAĞ ALAN -->
+        <div class="col-md-8">
+
+            {% if has_company %}
+
+                <h3 class="mb-3 text-white">
+                    {{ company.name }} Dashboard
+                </h3>
+
+                <!-- 🔶 Pending Info -->
+                {% if pending_requests > 0 %}
+                    <div class="alert alert-warning">
+                        {{ pending_requests }} adet başvurunuz inceleniyor.
+                    </div>
+                {% endif %}
+
+                <!-- 🔷 DASHBOARD CARDS -->
+                <div class="row text-center mt-4 g-3">
+
+                    <div class="col-md-4">
+                        <div class="card p-3 shadow-sm">
+                            <h6>Total Sales</h6>
+                            <h4>0 ₺</h4>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card p-3 shadow-sm">
+                            <h6>Orders</h6>
+                            <h4>0</h4>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card p-3 shadow-sm">
+                            <h6>Products</h6>
+                            <h4>0</h4>
+                        </div>
+                    </div>
+
+                </div>
+
+            {% elif pending %}
+
+                <!-- 🔶 SADECE PENDING -->
+                <div class="alert alert-warning">
+                    {{ pending_requests }} adet başvurunuz inceleniyor...
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- 🔥 MODALLER -->
+{% include "users/includes/company_modal.html" %}
+{% include "users/includes/store_modal.html" %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const modalElement = document.getElementById('storeModal');
+    if (!modalElement) return;
+
+    const modal = new bootstrap.Modal(modalElement);
+
+    // 🔥 Modal açma (backend kontrol)
+    {% if open_store_modal %}
+        modal.show();
+
+        setTimeout(() => {
+            document.getElementById("store_name")?.focus();
+        }, 300);
+    {% endif %}
+
+    // 🔥 STORE AUTO FILL
+    const storeSelect = document.getElementById("store_select");
+
+    if (storeSelect) {
+        storeSelect.addEventListener("change", function () {
+            const id = this.value;
+
+            if (id && stores[id]) {
+                document.getElementById("store_name").value = stores[id].name;
+                document.getElementById("store_desc").value = stores[id].description;
+            } else {
+                document.getElementById("store_name").value = "";
+                document.getElementById("store_desc").value = "";
+            }
+        });
+    }
+
+    // 🔥 MODAL KAPANINCA TEMİZLE
+    modalElement.addEventListener('hidden.bs.modal', function () {
+
+        const nameInput = document.getElementById("store_name");
+        const descInput = document.getElementById("store_desc");
+        const storeSelect = document.getElementById("store_select");
+
+        if (nameInput) nameInput.value = "";
+        if (descInput) descInput.value = "";
+        if (storeSelect) storeSelect.value = "";
+
+        // error mesajlarını temizle
+        const errorDivs = modalElement.querySelectorAll(".text-danger");
+        errorDivs.forEach(el => el.remove());
+    });
+
+});
+</script>
+
+{% endblock %}

@@ -5,8 +5,8 @@ from django.http import HttpRequest
 from .forms import CompanyRequestForm
 from .models import CompanyMembership
 from .models import CompanyRequest
-from products.models import Store
-from products.forms import StoreForm
+from products.models import Store,Product,Catalog
+from products.forms import StoreForm,ProductForm
 
 # Create your views here.
 
@@ -54,10 +54,16 @@ def vendor_dashboard(request: HttpRequest):
 
     company_form = CompanyRequestForm()
     store_form = StoreForm(user=user)
+    product_form = ProductForm()
+    global_catalogs = Catalog.objects.filter(parent__isnull=True)
 
     membership = CompanyMembership.objects.filter(user=user).first()
     memberships = CompanyMembership.objects.filter(user=user)
     stores = Store.objects.filter(company__memberships__user=user)
+    products = Product.objects.filter(
+        store__company__memberships__user=user
+        )
+    catalogs = Catalog.objects.filter(parent__isnull=False)
 
     pending_requests = CompanyRequest.objects.filter(
         user=user,
@@ -76,9 +82,13 @@ def vendor_dashboard(request: HttpRequest):
             "pending": has_pending,
             "company_form": company_form,
             "store_form": store_form,
+            "product_form": product_form,
+            "catalogs": catalogs,
             "memberships": memberships,
             "stores": stores,
+            "products": products,
             "open_store_modal": False,
+            "global_catalogs": global_catalogs,
         })
 
     # 🟡 SADECE PENDING VAR
@@ -90,9 +100,13 @@ def vendor_dashboard(request: HttpRequest):
             "pending_requests": pending_requests,
             "company_form": company_form,
             "store_form": store_form,
+            "product_form": product_form,
+            "catalogs": catalogs,
             "memberships": memberships,
             "stores": stores,
+            "products": products,
             "open_store_modal": False,
+            "global_catalogs": global_catalogs,
         })
 
     # ⚪ HİÇBİR ŞEY YOK
@@ -102,9 +116,13 @@ def vendor_dashboard(request: HttpRequest):
         "pending": False,
         "company_form": company_form,
         "store_form": store_form,
+        "product_form": product_form,
+        "catalogs": catalogs,
         "memberships": memberships,
         "stores": stores,
+        "products": products,
         "open_store_modal": False,
+        "global_catalogs": global_catalogs,
     })
 
 def client_dashboard(request):

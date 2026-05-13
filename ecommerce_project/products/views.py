@@ -1,9 +1,10 @@
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect
+from django.contrib import messages
 from users.models import CompanyMembership, CompanyRequest
 from users.forms import CompanyRequestForm
-from .models import Store
+from .models import Store,Catalog,VendorCatalog
 from .forms import ProductForm,StoreForm
 from users.models import Company
 
@@ -70,7 +71,44 @@ def create_product(request):
     if request.method == "POST":
         form = ProductForm(request.POST,request.FILES)
         if form.is_valid():
-            form.save()
-    else:
-        form = ProductForm()
-    return render(request,"products/create_product.html",{"form":form})
+            product = form.save(commit=False)
+            store_id = request.POST.get("store_id")
+            product.store = Store.objects.get(id=store_id)
+            product.save()
+    
+    return redirect ("vendor_dashboard")
+
+# Vendor catalog creation
+def create_vendor_catalog(request):
+    if request.method == "POST":
+        global_catalog_id = request.POST.get("global_catalog")
+        
+        # 🔷 category selected?
+        if not global_catalog_id:
+            messages.error(request,"Please select a Global Category.")
+        
+        # 🔷 get root global category
+        try:
+            global_catalog = Catalog.objects.get(id=global_catalog_id,parent__isnull=True)
+            
+        except Catalog.DoesNotExist:
+            messages.error(request,"Invalid category selected.")
+            return redirect("vendor_dashboard")
+        
+        # 🔷 duplicate control
+        exists = VendorCatalog.objects.filter(user=request.user,
+                                              global_catalog = global_catalog,
+                                              parent__isnull=True).exists
+        if exists:
+            messages.warning(request,"This root category already exists.")
+            return redirect("vendor_dashboard")
+        
+        # 🔷 create vendor root category
+        VendorCatalog.objects.create(
+            user = request.use,
+            name=global_catalog.name,
+            global_catalog=global_catalog,
+            parent=None
+        )
+        messages.success(request,"Root category created successfully.")
+    return redirect("vendor_dashboard")
